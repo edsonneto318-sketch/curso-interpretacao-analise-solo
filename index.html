@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123b2a" />
+  <meta name="description" content="Curso Interpretação de Análise do Solo. Ao vivo e on-line, nos dias 13, 14 e 15 de janeiro de 2027, das 18h às 21h. Inscrições por R$ 300,00." />
+  <meta property="og:title" content="Interpretação de Análise do Solo | AgroSolo2" />
+  <meta property="og:description" content="Aprenda a interpretar os resultados da análise do solo de forma integrada e transformar dados em decisões de manejo." />
+  <meta property="og:type" content="website" />
+  <title>Interpretação de Análise do Solo | AgroSolo2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #123b2a;
+      --forest-2: #1c563c;
+      --green: #2e8556;
+      --lime: #b5d96b;
+      --cream: #f4f3e9;
+      --paper: #fbfbf7;
+      --ink: #18251e;
+      --muted: #68766d;
+      --line: rgba(18, 59, 42, .13);
+      --gold: #d8b56a;
+      --shadow: 0 22px 60px rgba(13, 40, 28, .13);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .announcement { background: #0d2d20; color: #e8f0d7; text-align: center; padding: 8px 14px; font-size: .78rem; letter-spacing: .06em; }
+    .announcement strong { color: var(--lime); }
+    .header { position: sticky; top: 0; z-index: 50; background: rgba(251,251,247,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px 13px 13px 4px; color: #eaf4d5; background: var(--forest); font-size: 1.04rem; box-shadow: 0 8px 18px rgba(18,59,42,.2); }
+    .brand small { display: block; font: 600 .61rem 'DM Sans', sans-serif; letter-spacing: .16em; color: var(--muted); margin-top: -3px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #536258; font-size: .88rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--green); }
+    .btn { min-height: 48px; border: 0; border-radius: 999px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; font-weight: 800; letter-spacing: -.01em; transition: transform .22s ease, box-shadow .22s ease, background .22s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #102e20; background: var(--lime); box-shadow: 0 10px 22px rgba(181,217,107,.22); }
+    .btn-primary:hover { background: #c7e98a; box-shadow: 0 14px 28px rgba(181,217,107,.3); }
+    .btn-dark { color: #fff; background: var(--forest); box-shadow: 0 12px 25px rgba(18,59,42,.18); }
+    .btn-dark:hover { background: var(--forest-2); }
+    .btn-outline { color: var(--forest); background: transparent; border: 1px solid rgba(18,59,42,.24); }
+    .btn-outline:hover { background: #edf3e7; }
+    .btn svg { width: 18px; height: 18px; }
+
+    .hero { position: relative; overflow: hidden; color: #fff; background: var(--forest); min-height: 650px; display: flex; align-items: center; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,35,24,.96) 0%, rgba(12,47,32,.9) 42%, rgba(12,47,32,.28) 100%), url('https://assets.revistacultivar.com.br/25c13256-8479-4a08-8f62-24b453ead545.jpg') center/cover; transform: scale(1.02); }
+    .hero::after { content: ''; position: absolute; width: 520px; height: 520px; border: 1px solid rgba(223,239,188,.16); border-radius: 50%; right: -180px; bottom: -290px; box-shadow: 0 0 0 42px rgba(223,239,188,.04), 0 0 0 84px rgba(223,239,188,.03); }
+    .hero-content { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 60px; padding: 82px 0 90px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--lime); text-transform: uppercase; letter-spacing: .15em; font-size: .74rem; font-weight: 800; }
+    .eyebrow::before { content: ''; height: 2px; width: 26px; background: var(--lime); }
+    h1, h2, h3 { font-family: Manrope, sans-serif; letter-spacing: -.045em; line-height: 1.12; }
+    h1 { font-size: clamp(2.7rem, 5.6vw, 5.15rem); margin: 19px 0 18px; max-width: 720px; }
+    h1 em { color: var(--lime); font-style: normal; }
+    .hero-lead { max-width: 610px; color: rgba(255,255,255,.82); font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.7; margin: 0 0 29px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-actions .btn-outline { color: #fff; border-color: rgba(255,255,255,.35); }
+    .hero-actions .btn-outline:hover { color: var(--forest); }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 33px; color: rgba(255,255,255,.75); font-size: .84rem; }
+    .hero-points span { display: flex; align-items: center; gap: 8px; }
+    .dot-check { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: var(--forest); background: var(--lime); font-size: .7rem; font-weight: 900; }
+    .hero-card { justify-self: end; width: min(100%, 390px); background: rgba(250,250,243,.96); color: var(--ink); border: 1px solid rgba(255,255,255,.55); border-radius: 24px; padding: 25px; box-shadow: 0 30px 90px rgba(0,0,0,.24); transform: none; animation: none; transition: box-shadow .35s ease; }
+    .hero-card:hover { box-shadow: 0 34px 96px rgba(0,0,0,.27); }
+    .hero-card-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .73rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .live-tag { background: #e7f0da; color: var(--forest); border-radius: 999px; padding: 6px 10px; display: inline-flex; align-items: center; gap: 6px; }
+    .live-pulse { width: 7px; height: 7px; background: #42a66a; border-radius: 50%; box-shadow: 0 0 0 4px rgba(66,166,106,.14); }
+    .hero-card h3 { font-size: 1.55rem; margin: 24px 0 18px; }
+    .date-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .date-icon { width: 42px; height: 42px; border-radius: 13px; background: #e9efdf; display: grid; place-items: center; color: var(--forest); flex: 0 0 auto; }
+    .date-icon svg { width: 20px; height: 20px; }
+    .date-row strong { display: block; font-size: .96rem; }
+    .date-row small { color: var(--muted); font-size: .8rem; }
+    .hero-card .btn { width: 100%; margin-top: 16px; }
+    .price-note { text-align: center; color: var(--muted); font-size: .74rem; margin-top: 10px; }
+
+    .trust-strip { background: #e9eddf; border-bottom: 1px solid var(--line); }
+    .trust-inner { min-height: 86px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 11px; color: #43534a; font-size: .85rem; font-weight: 700; }
+    .trust-item svg { width: 21px; height: 21px; color: var(--green); }
+
+    section { padding: 100px 0; }
+    .section-kicker { color: var(--green); font-weight: 800; letter-spacing: .16em; font-size: .72rem; text-transform: uppercase; display: inline-flex; gap: 9px; align-items: center; }
+    .section-kicker::before { content: ''; width: 24px; height: 2px; background: var(--green); }
+    .section-heading { max-width: 760px; margin-bottom: 45px; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 3.45rem); margin: 14px 0 14px; color: var(--forest); }
+    .section-heading p { color: var(--muted); max-width: 700px; margin: 0; font-size: 1.02rem; }
+    .problem-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .problem-card { background: white; padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 35px rgba(18,59,42,.04); transition: transform .25s ease, box-shadow .25s ease; }
+    .problem-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .icon-box { width: 48px; height: 48px; display: grid; place-items: center; background: #edf3e6; border-radius: 15px; color: var(--forest); margin-bottom: 22px; }
+    .icon-box svg { width: 24px; height: 24px; }
+    .problem-card h3 { font-size: 1.17rem; margin: 0 0 10px; }
+    .problem-card p { color: var(--muted); font-size: .92rem; margin: 0; }
+
+    .learning { background: var(--cream); position: relative; overflow: hidden; }
+    .learning::after { content: ''; position: absolute; right: -160px; top: 80px; width: 420px; height: 420px; border: 1px solid rgba(18,59,42,.1); border-radius: 50%; box-shadow: 0 0 0 40px rgba(18,59,42,.025), 0 0 0 80px rgba(18,59,42,.02); pointer-events: none; }
+    .learning-layout { display: grid; grid-template-columns: .87fr 1.13fr; gap: 58px; align-items: start; position: relative; z-index: 1; }
+    .learning-visual { position: sticky; top: 110px; }
+    .learning-visual img { height: 470px; width: 100%; object-fit: cover; border-radius: 25px; box-shadow: var(--shadow); }
+    .visual-caption { background: #fff; padding: 17px 19px; border-radius: 16px; margin: -35px 18px 0; position: relative; box-shadow: 0 12px 30px rgba(0,0,0,.1); }
+    .visual-caption strong { display: block; color: var(--forest); font-size: .92rem; }
+    .visual-caption span { color: var(--muted); font-size: .78rem; }
+    .program-list { display: grid; gap: 10px; }
+    details.program-item { border: 1px solid rgba(18,59,42,.13); border-radius: 15px; background: rgba(255,255,255,.83); overflow: hidden; transition: box-shadow .2s ease; }
+    details.program-item[open] { box-shadow: 0 12px 30px rgba(18,59,42,.07); }
+    details.program-item summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 17px 19px; cursor: pointer; font-weight: 800; color: var(--forest); }
+    details.program-item summary::-webkit-details-marker { display: none; }
+    .module-number { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 10px; background: #e8efdc; font-size: .78rem; }
+    .summary-text { flex: 1; }
+    .chevron { color: var(--green); transition: transform .2s ease; font-size: 1.2rem; }
+    details[open] .chevron { transform: rotate(180deg); }
+    .program-content { padding: 0 22px 19px 67px; color: #5d6a62; font-size: .9rem; }
+    .program-content ul { margin: 0; padding-left: 18px; columns: 2; column-gap: 28px; }
+    .program-content li { margin: 0 0 7px; break-inside: avoid; }
+    .program-note { color: var(--muted); font-size: .82rem; margin: 18px 0 0; }
+
+    .audience { display: grid; grid-template-columns: 1.05fr .95fr; gap: 55px; align-items: center; }
+    .audience h2 { color: var(--forest); font-size: clamp(2rem,4vw,3.2rem); margin: 13px 0 18px; }
+    .audience p { color: var(--muted); max-width: 600px; }
+    .audience-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .audience-tags span { background: #edf2e7; border: 1px solid rgba(18,59,42,.1); color: var(--forest); border-radius: 999px; padding: 9px 14px; font-size: .81rem; font-weight: 700; }
+    .audience-image { position: relative; }
+    .audience-image img { width: 100%; height: 390px; object-fit: cover; border-radius: 25px; }
+    .image-chip { position: absolute; bottom: -18px; left: -18px; background: var(--lime); color: var(--forest); padding: 17px 20px; border-radius: 16px; font-weight: 800; box-shadow: 0 12px 25px rgba(18,59,42,.12); }
+
+    .instructor { background: var(--forest); color: white; overflow: hidden; position: relative; }
+    .instructor::before { content: ''; position: absolute; width: 500px; height: 500px; border: 1px solid rgba(214,231,183,.15); border-radius: 50%; right: -200px; top: -180px; box-shadow: 0 0 0 40px rgba(214,231,183,.035),0 0 0 80px rgba(214,231,183,.025); }
+    .instructor-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 65px; align-items: center; position: relative; z-index: 1; }
+    .instructor-photo { border-radius: 25px; overflow: hidden; min-height: 405px; background: #24543c; position: relative; }
+    .instructor-photo img { width: 100%; height: 430px; object-fit: cover; opacity: .82; }
+    .instructor-photo::after { content: 'AGROSOLO2'; position: absolute; bottom: 17px; left: 19px; color: white; letter-spacing: .22em; font-size: .72rem; font-weight: 800; }
+    .instructor .section-kicker { color: var(--lime); }
+    .instructor .section-kicker::before { background: var(--lime); }
+    .instructor h2 { color: white; font-size: clamp(2rem,4vw,3.25rem); margin: 13px 0; }
+    .instructor-lead { color: rgba(255,255,255,.78); font-size: 1.02rem; }
+    .credentials { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin: 25px 0; }
+    .credential { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.13); border-radius: 13px; padding: 14px; color: #eef4e7; font-size: .86rem; }
+    .credential strong { display: block; color: var(--lime); font-size: .75rem; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 4px; }
+    .career-line { color: rgba(255,255,255,.68); font-size: .88rem; margin: 0; }
+
+    .investment { background: #edf0e5; }
+    .investment-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .investment h2 { color: var(--forest); font-size: clamp(2rem,4vw,3.2rem); margin: 12px 0; }
+    .investment-copy p { color: var(--muted); max-width: 520px; }
+    .investment-highlights { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+    .investment-highlights span { background: white; color: var(--forest); border-radius: 999px; padding: 9px 13px; font-size: .8rem; font-weight: 800; }
+    .price-card { background: var(--forest); color: white; padding: 34px; border-radius: 25px; box-shadow: 0 24px 55px rgba(18,59,42,.2); position: relative; overflow: hidden; }
+    .price-card::after { content: ''; position: absolute; width: 230px; height: 230px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; right: -90px; top: -105px; box-shadow: 0 0 0 30px rgba(255,255,255,.035); }
+    .price-card small { color: var(--lime); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .price { font-family: Manrope,sans-serif; font-weight: 800; font-size: 3.8rem; line-height: 1.1; margin: 12px 0 3px; letter-spacing: -.06em; }
+    .price span { font-size: 1.1rem; vertical-align: top; margin-right: 5px; letter-spacing: 0; }
+    .price-sub { color: rgba(255,255,255,.66); font-size: .82rem; }
+    .price-divider { height: 1px; background: rgba(255,255,255,.16); margin: 22px 0; }
+    .payment-option { display: flex; gap: 11px; align-items: flex-start; margin: 13px 0; color: rgba(255,255,255,.86); font-size: .89rem; }
+    .payment-option b { color: white; display: block; }
+    .payment-option .tick { color: var(--lime); font-weight: 900; }
+    .price-card .btn { width: 100%; margin-top: 17px; }
+
+    .payment-section { background: var(--paper); }
+    .payment-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+    .payment-copy h2 { color: var(--forest); font-size: clamp(2rem,4vw,3.1rem); margin: 12px 0; }
+    .payment-copy p { color: var(--muted); }
+    .payment-methods { display: grid; gap: 13px; margin-top: 25px; }
+    .method-card { background: white; border: 1px solid var(--line); padding: 16px; border-radius: 15px; display: flex; gap: 13px; align-items: flex-start; }
+    .method-card .icon-box { margin: 0; flex: 0 0 auto; }
+    .method-card strong { color: var(--forest); display: block; }
+    .method-card small { color: var(--muted); }
+    .pix-card { background: #f0f3e9; border: 1px solid var(--line); border-radius: 24px; padding: 27px; display: grid; grid-template-columns: 210px 1fr; gap: 25px; align-items: center; }
+    .qr-frame { background: white; border-radius: 16px; padding: 10px; box-shadow: 0 8px 25px rgba(18,59,42,.08); }
+    .qr-frame img { width: 100%; border-radius: 8px; }
+    .pix-info h3 { color: var(--forest); font-size: 1.25rem; margin: 0 0 8px; }
+    .pix-info p { color: var(--muted); font-size: .86rem; margin: 0 0 14px; }
+    .pix-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: white; border: 1px dashed rgba(18,59,42,.25); border-radius: 12px; padding: 10px 11px; margin: 12px 0; }
+    .pix-key code { flex: 1; font-family: 'DM Sans',sans-serif; font-weight: 800; color: var(--forest); letter-spacing: .02em; }
+    .copy-btn { border: 0; background: #e5efda; color: var(--forest); border-radius: 9px; padding: 8px 10px; font-size: .77rem; font-weight: 800; cursor: pointer; }
+    .pix-owner { font-size: .76rem; color: var(--muted); }
+    .payment-warning { font-size: .76rem; color: #6e796d; margin-top: 10px; }
+
+    .enrollment { background: #e9eee2; }
+    .enroll-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; align-items: start; }
+    .enroll-copy h2 { color: var(--forest); font-size: clamp(2rem,4vw,3rem); margin: 12px 0; }
+    .enroll-copy p { color: var(--muted); }
+    .steps { margin-top: 25px; display: grid; gap: 15px; }
+    .step { display: flex; gap: 13px; align-items: center; color: #4d5c52; font-size: .89rem; }
+    .step-num { width: 31px; height: 31px; flex: 0 0 auto; border-radius: 50%; background: var(--forest); color: white; display: grid; place-items: center; font-weight: 800; font-size: .8rem; }
+    .form-card { background: white; border-radius: 24px; padding: 30px; box-shadow: 0 20px 50px rgba(18,59,42,.1); }
+    .form-card h3 { color: var(--forest); font-size: 1.5rem; margin: 0 0 5px; }
+    .form-intro { color: var(--muted); font-size: .85rem; margin: 0 0 22px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #3f5045; font-size: .82rem; font-weight: 800; }
+    .field input, .field select { width: 100%; border: 1px solid #dce3d8; border-radius: 11px; min-height: 47px; padding: 11px 13px; background: #fbfcf8; color: var(--ink); outline: none; transition: border .2s, box-shadow .2s; }
+    .field input:focus, .field select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(46,133,86,.12); }
+    .field input[type=file] { padding: 9px; font-size: .78rem; }
+    .file-hint { font-size: .74rem; color: var(--muted); }
+    .file-preview { color: var(--green); font-size: .8rem; font-weight: 700; min-height: 18px; }
+    .consent { display: flex; align-items: flex-start; gap: 9px; color: var(--muted); font-size: .75rem; margin: 18px 0; }
+    .consent input { margin-top: 3px; accent-color: var(--green); }
+    .form-card .btn { width: 100%; }
+    .form-status { display: none; padding: 13px 15px; border-radius: 11px; margin-top: 15px; font-size: .83rem; }
+    .form-status.show { display: block; }
+    .form-status.info { background: #edf3e6; color: var(--forest); }
+    .form-status.error { background: #fff0ed; color: #923d2f; }
+    .form-status.success { background: #e6f4e9; color: #1c6a3c; }
+    .honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+
+    .faq-list { max-width: 850px; margin: 0 auto; display: grid; gap: 10px; }
+    .faq-list details { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 0 19px; }
+    .faq-list summary { cursor: pointer; list-style: none; padding: 18px 0; color: var(--forest); font-weight: 800; display: flex; justify-content: space-between; gap: 20px; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list details p { color: var(--muted); font-size: .9rem; margin: 0 0 18px; }
+    .faq-list .chevron { font-weight: 500; }
+
+    .final-cta { background: var(--forest); color: white; padding: 72px 0; text-align: center; position: relative; overflow: hidden; }
+    .final-cta::before, .final-cta::after { content: ''; position: absolute; border: 1px solid rgba(215,235,184,.13); width: 300px; height: 300px; border-radius: 50%; top: -180px; }
+    .final-cta::before { left: -100px; }
+    .final-cta::after { right: -100px; }
+    .final-cta h2 { font-size: clamp(2rem,4vw,3.2rem); margin: 0 auto 13px; max-width: 760px; }
+    .final-cta p { color: rgba(255,255,255,.7); margin: 0 auto 25px; max-width: 650px; }
+    .footer { background: #0b291d; color: rgba(255,255,255,.65); padding: 27px 0; font-size: .77rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer strong { color: #fff; }
+    .footer a { color: var(--lime); }
+    .whatsapp-float { position: fixed; right: 22px; bottom: 22px; z-index: 70; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; color: white; background: #1fbd65; box-shadow: 0 12px 25px rgba(0,0,0,.2); transition: transform .2s ease; }
+    .whatsapp-float:hover { transform: translateY(-4px) scale(1.04); }
+    .whatsapp-float svg { width: 28px; height: 28px; }
+    .progress-bar { height: 3px; width: 0; background: var(--lime); position: absolute; bottom: -1px; left: 0; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.75,.25,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-content, .learning-layout, .audience, .instructor-layout, .investment-layout, .payment-layout, .enroll-layout { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .hero-content { gap: 42px; padding: 70px 0; }
+      .hero-card { justify-self: start; width: min(100%, 460px); }
+      .learning-layout { gap: 35px; }
+      .learning-visual { position: relative; top: auto; }
+      .learning-visual img { height: 330px; }
+      .audience { gap: 35px; }
+      .audience-image { max-width: 620px; }
+      .instructor-layout { gap: 35px; }
+      .instructor-photo { max-width: 520px; min-height: 300px; }
+      .instructor-photo img { height: 330px; }
+      .payment-layout, .enroll-layout { gap: 30px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 1160px); }
+      .announcement { font-size: .67rem; }
+      .nav { height: 66px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .nav .btn { min-height: 41px; padding: 0 15px; font-size: .78rem; }
+      .hero-content { padding: 57px 0 65px; }
+      h1 { font-size: 2.65rem; }
+      .hero-actions { display: grid; }
+      .hero-actions .btn { width: 100%; }
+      .hero-points { display: grid; gap: 11px; }
+      section { padding: 72px 0; }
+      .trust-inner { padding: 18px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .trust-item { font-size: .74rem; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .program-content { padding-left: 20px; }
+      .program-content ul { columns: 1; }
+      .program-item summary { padding: 14px; font-size: .88rem; }
+      .audience-image img { height: 280px; }
+      .image-chip { left: 10px; bottom: -20px; }
+      .credentials { grid-template-columns: 1fr; }
+      .price-card { padding: 26px; }
+      .price { font-size: 3.25rem; }
+      .pix-card { grid-template-columns: 1fr; }
+      .qr-frame { width: min(230px, 100%); margin: 0 auto; }
+      .form-card { padding: 21px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-inner { display: grid; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">INSCRIÇÕES ABERTAS · <strong>13, 14 E 15 DE JANEIRO DE 2027</strong> · AO VIVO ON-LINE</div>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="AgroSolo2 início">
+        <span class="brand-mark">AS²</span>
+        <span>AGROSOLO2<small>FORMAÇÃO TÉCNICA</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#conteudo">Conteúdo</a>
+        <a href="#instrutor">Instrutor</a>
+        <a href="#investimento">Investimento</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="btn btn-dark" href="#matricula">Fazer inscrição <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="progress-bar" id="progressBar"></div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <div class="hero-text reveal">
+          <span class="eyebrow">Capacitação técnica para profissionais do agro</span>
+          <h1>Interpretação de <em>Análise do Solo</em></h1>
+          <p class="hero-lead">Vá além de classificar os resultados como baixos, médios ou altos. Entenda o que levou aos valores encontrados, avalie os indicadores de forma integrada e construa recomendações de manejo mais precisas.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#matricula">Quero garantir minha vaga <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#conteudo">Ver conteúdo programático</a>
+          </div>
+          <div class="hero-points">
+            <span><i class="dot-check">✓</i> Ao vivo e on-line</span>
+            <span><i class="dot-check">✓</i> 3 encontros · 9 horas</span>
+            <span><i class="dot-check">✓</i> Aplicação prática</span>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Informações principais do curso">
+          <div class="hero-card-top"><span>Próxima turma</span><span class="live-tag"><i class="live-pulse"></i> Ao vivo</span></div>
+          <h3>Uma leitura mais completa da fertilidade do solo começa aqui.</h3>
+          <div class="date-row">
+            <span class="date-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+            <div><strong>13, 14 e 15 de janeiro de 2027</strong><small>Três encontros ao vivo</small></div>
+          </div>
+          <div class="date-row">
+            <span class="date-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><strong>Das 18h às 21h</strong><small>Horário de cada encontro</small></div>
+          </div>
+          <div class="date-row">
+            <span class="date-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 10l2.5 2.5L16 7"/></svg></span>
+            <div><strong>Modalidade on-line</strong><small>Participação ao vivo</small></div>
+          </div>
+          <a class="btn btn-dark" href="#investimento">Ver investimento <span aria-hidden="true">→</span></a>
+          <div class="price-note">Investimento: R$ 300,00</div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-inner">
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M8 12l2.5 2.5L16 9"/></svg> Conteúdo técnico aplicado</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg> Programa completo de interpretação</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 21c.5-4 3-6 7-6s6.5 2 7 6"/></svg> Instrutor com formação acadêmica</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg> Acesso de qualquer lugar</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">O diferencial do treinamento</span>
+          <h2>Não basta saber se o resultado está alto, médio ou baixo.</h2>
+          <p>Uma interpretação consistente exige compreender os indicadores, suas relações e o contexto em que foram obtidos.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card reveal">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></div>
+            <h3>Compreenda os valores</h3>
+            <p>Entenda o que os resultados expressam e quais fatores podem explicar os níveis encontrados na análise.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="16" r="3"/><path d="M11.5 10.5l3 3M4 20c.5-3 2-4 5-4m6-11c3 0 5 1.5 5 4"/></svg></div>
+            <h3>Relacione os indicadores</h3>
+            <p>Avalie os atributos físicos e químicos em conjunto, evitando interpretações isoladas dos parâmetros.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-5 3 3 8-9"/><path d="M14 7h6v6"/></svg></div>
+            <h3>Avance para a recomendação</h3>
+            <p>Utilize a interpretação integrada para fundamentar decisões de manejo e recomendações mais precisas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="learning" id="conteudo">
+      <div class="container learning-layout">
+        <div>
+          <div class="section-heading reveal">
+            <span class="section-kicker">Conteúdo programático</span>
+            <h2>Do laudo à interpretação aplicada.</h2>
+            <p>Uma sequência de conteúdos para desenvolver a leitura dos resultados e a análise conjunta dos atributos do solo.</p>
+          </div>
+          <div class="learning-visual reveal">
+            <img src="https://kalrofarmnaivasha.org/assets/soil-testing-C4yW4Ziu.jpg" alt="Pesquisadora realizando análise de amostra de solo em laboratório" loading="lazy" />
+            <div class="visual-caption"><strong>Interpretação com visão integrada</strong><span>Conceitos, indicadores e aplicação prática na análise do solo.</span></div>
+          </div>
+        </div>
+        <div class="program-list reveal">
+          <details class="program-item" open>
+            <summary><span class="module-number">01</span><span class="summary-text">Introdução</span><span class="chevron">⌄</span></summary>
+            <div class="program-content">Fundamentos para compreender a análise de solo e sua utilização na avaliação da fertilidade e no planejamento do manejo.</div>
+          </details>
+          <details class="program-item">
+            <summary><span class="module-number">02</span><span class="summary-text">Amostragem do solo</span><span class="chevron">⌄</span></summary>
+            <div class="program-content">Importância da amostragem para a representatividade e confiabilidade dos resultados analíticos.</div>
+          </details>
+          <details class="program-item">
+            <summary><span class="module-number">03</span><span class="summary-text">Análise do solo</span><span class="chevron">⌄</span></summary>
+            <div class="program-content">Compreensão dos resultados apresentados no laudo laboratorial e dos atributos avaliados.</div>
+          </details>
+          <details class="program-item">
+            <summary><span class="module-number">04</span><span class="summary-text">Conversão de unidades</span><span class="chevron">⌄</span></summary>
+            <div class="program-content">Conversões necessárias para padronizar a leitura e a comparação dos resultados.</div>
+          </details>
+          <details class="program-item">
+            <summary><span class="module-number">05</span><span class="summary-text">Interpretação da análise de textura do solo</span><span class="chevron">⌄</span></summary>
+            <div class="program-content">Leitura das frações granulométricas e interpretação da classe textural do solo.</div>
+          </details>
+          <details class="program-item">
+            <summary><span class="module-number">06</span><span class="summary-text">Interpretação da análise química do solo</span><span class="chevron">⌄</span></summary>
+            <div class="program-content">
+              <ul>
+                <li>pH</li><li>Alumínio (Al³⁺)</li><li>H+Al</li><li>Soma de Bases (SB)</li><li>CTC total</li><li>CTC efetiva (t)</li><li>Saturação por bases (V)</li><li>Saturação por alumínio (m)</li><li>Na e ISNa</li><li>Matéria orgânica do solo (MO)</li><li>Fósforo disponível (P)</li><li>Fósforo remanescente (P-rem)</li><li>Potássio disponível (K)</li><li>Cálcio (Ca) e Magnésio (Mg)</li>
+              </ul>
+            </div>
+          </details>
+          <details class="program-item">
+            <summary><span class="module-number">07</span><span class="summary-text">Relação entre bases</span><span class="chevron">⌄</span></summary>
+            <div class="program-content">Análise das relações entre os cátions e sua interpretação conjunta no contexto da fertilidade do solo.</div>
+          </details>
+          <details class="program-item">
+            <summary><span class="module-number">08</span><span class="summary-text">Enxofre (S)</span><span class="chevron">⌄</span></summary>
+            <div class="program-content">Interpretação do enxofre nos resultados de análise do solo.</div>
+          </details>
+          <details class="program-item">
+            <summary><span class="module-number">09</span><span class="summary-text">Micronutrientes</span><span class="chevron">⌄</span></summary>
+            <div class="program-content">Leitura e interpretação dos micronutrientes apresentados no laudo.</div>
+          </details>
+          <details class="program-item">
+            <summary><span class="module-number">10</span><span class="summary-text">Interpretando na prática</span><span class="chevron">⌄</span></summary>
+            <div class="program-content">Aplicação dos conceitos na leitura integrada de resultados de análise do solo.</div>
+          </details>
+          <p class="program-note">O conteúdo é organizado para conectar os fundamentos de análise e interpretação à avaliação integrada dos resultados.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container audience">
+        <div class="reveal">
+          <span class="section-kicker">Público-alvo</span>
+          <h2>Desenvolvido para profissionais das ciências agrárias.</h2>
+          <p>Uma capacitação voltada a quem utiliza análises de solo na rotina profissional e busca ampliar a capacidade de interpretar resultados, avaliar relações entre atributos e fundamentar decisões técnicas.</p>
+          <div class="audience-tags">
+            <span>Engenharia Agronômica</span><span>Técnicos agrícolas</span><span>Consultoria agronômica</span><span>Ciências agrárias</span>
+          </div>
+        </div>
+        <div class="audience-image reveal">
+          <img src="https://www.elevify.com/_next/image?q=70&url=https%3A%2F%2Fproduction.elevify-cdn.com%2Fimages%2F2026-05%2F4002ce87-8447-4fb9-bc3c-b296a56344ea.jpg&w=3840" alt="Profissional coletando amostra de solo em área agrícola e consultando dados em tablet" loading="lazy" />
+          <div class="image-chip">Conhecimento aplicado ao campo</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="instructor" id="instrutor">
+      <div class="container instructor-layout">
+        <div class="instructor-photo reveal">
+          <img src="https://inbusiness.kz/uploads/2026-4/YYdvvHgJ.png" alt="Equipe técnica realizando coleta e avaliação de amostras em área agrícola" loading="lazy" />
+        </div>
+        <div class="reveal">
+          <span class="section-kicker">Quem conduz o treinamento</span>
+          <h2>Edson Dias de Oliveira Neto</h2>
+          <p class="instructor-lead">Engenheiro Agrônomo, Mestre em Produção Vegetal e Doutor em Manejo do Solo e Água. Atuação em pesquisa, ensino, assistência técnica e capacitação profissional.</p>
+          <div class="credentials">
+            <div class="credential"><strong>Formação</strong>Engenharia Agronômica</div>
+            <div class="credential"><strong>Mestrado</strong>Produção Vegetal</div>
+            <div class="credential"><strong>Doutorado</strong>Manejo do Solo e Água</div>
+            <div class="credential"><strong>Atuação atual</strong>Diretor administrativo e responsável técnico da BD Serviços Agrícolas</div>
+          </div>
+          <p class="career-line">Instrutor e tutor do SENAR. Experiência profissional em instituições como Embrapa, Fundação Mato Grosso, Instituto Federal de Mato Grosso, Unopar/Anhanguera e Sampes, com atuação como pesquisador, coordenador de pesquisa, professor, tutor e ministrante de cursos e palestras em áreas relacionadas ao solo, à proteção de plantas e à agricultura de precisão.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="investment" id="investimento">
+      <div class="container investment-layout">
+        <div class="investment-copy reveal">
+          <span class="section-kicker">Inscrições abertas</span>
+          <h2>Invista em uma interpretação mais consistente da análise do solo.</h2>
+          <p>Participe dos três encontros ao vivo e desenvolva uma leitura mais completa dos resultados, relacionando os indicadores para fundamentar suas decisões técnicas.</p>
+          <div class="investment-highlights"><span>13 a 15/01/2027</span><span>18h às 21h</span><span>On-line ao vivo</span></div>
+        </div>
+        <div class="price-card reveal">
+          <small>Investimento por participante</small>
+          <div class="price"><span>R$</span>300<sup style="font-size:1.55rem;letter-spacing:0">,00</sup></div>
+          <div class="price-sub">Pagamento via PIX ou cartão de crédito.</div>
+          <div class="price-divider"></div>
+          <div class="payment-option"><span class="tick">✓</span><div><b>PIX</b>Pagamento direto por QR Code ou chave CPF.</div></div>
+          <div class="payment-option"><span class="tick">✓</span><div><b>Cartão de crédito</b>Parcelamento em até 12 vezes pelo checkout Nubank.</div></div>
+          <a class="btn btn-primary" href="#pagamento">Escolher forma de pagamento <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="payment-section" id="pagamento">
+      <div class="container payment-layout">
+        <div class="payment-copy reveal">
+          <span class="section-kicker">Formas de pagamento</span>
+          <h2>Escolha como deseja realizar o pagamento.</h2>
+          <p>Você pode pagar pelo checkout do Nubank, usando PIX ou cartão de crédito, ou realizar o PIX diretamente pela chave ou QR Code abaixo.</p>
+          <div class="payment-methods">
+            <div class="method-card">
+              <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div>
+              <div><strong>Checkout Nubank</strong><small>PIX ou cartão de crédito, com parcelamento em até 12 vezes, conforme condições do checkout.</small></div>
+            </div>
+            <div class="method-card">
+              <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-2zM14 18h2v2h-2z"/></svg></div>
+              <div><strong>PIX direto</strong><small>Use o QR Code ou copie a chave PIX CPF. O QR Code está configurado para R$ 300,00.</small></div>
+            </div>
+          </div>
+          <a class="btn btn-dark" style="margin-top:22px" href="https://checkout.nubank.com.br/Qjo1V94IB7ck91jx" target="_blank" rel="noopener">Abrir checkout Nubank <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="pix-card reveal">
+          <div class="qr-frame"><img src="assets/pix-qr.png" alt="QR Code PIX para pagamento de R$ 300,00" /></div>
+          <div class="pix-info">
+            <h3>Pagamento via PIX</h3>
+            <p>Abra o aplicativo do seu banco, escolha pagar com PIX e leia o QR Code.</p>
+            <div class="pix-key"><code id="pixKey">008.854.111-88</code><button class="copy-btn" id="copyPix" type="button">Copiar chave</button></div>
+            <div class="pix-owner">Favorecido: Edson Dias de Oliveira Neto</div>
+            <div class="payment-warning">Confira o nome do favorecido e o valor de R$ 300,00 antes de confirmar o pagamento.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="enrollment" id="matricula">
+      <div class="container enroll-layout">
+        <div class="enroll-copy reveal">
+          <span class="section-kicker">Finalize sua matrícula</span>
+          <h2>Pagamento realizado? Envie seus dados e o comprovante.</h2>
+          <p>Preencha o formulário com seus dados. O comprovante será encaminhado automaticamente para a pasta de recebimento no Google Drive, após a configuração da integração indicada nas instruções de instalação.</p>
+          <div class="steps">
+            <div class="step"><span class="step-num">1</span>Realize o pagamento de R$ 300,00.</div>
+            <div class="step"><span class="step-num">2</span>Preencha seus dados e anexe o comprovante.</div>
+            <div class="step"><span class="step-num">3</span>Envie o formulário e acesse o grupo da turma no WhatsApp.</div>
+          </div>
+          <a class="btn btn-outline" style="margin-top:25px" href="https://wa.me/5598984458153" target="_blank" rel="noopener">Ainda tem dúvidas? Fale com o instrutor <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="form-card reveal">
+          <h3>Dados para matrícula</h3>
+          <p class="form-intro">Todos os campos marcados são obrigatórios.</p>
+          <form id="registrationForm">
+            <div class="honeypot" aria-hidden="true"><label>Não preencha este campo<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <div class="form-grid">
+              <div class="field full"><label for="fullName">Nome completo *</label><input id="fullName" name="fullName" type="text" placeholder="Digite seu nome completo" autocomplete="name" required minlength="5" /></div>
+              <div class="field"><label for="education">Formação profissional *</label><input id="education" name="education" type="text" placeholder="Ex.: Eng. Agrônomo" required /></div>
+              <div class="field"><label for="phone">WhatsApp com DDD *</label><input id="phone" name="phone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" required /></div>
+              <div class="field full"><label for="email">E-mail *</label><input id="email" name="email" type="email" placeholder="seuemail@exemplo.com" autocomplete="email" required /></div>
+              <div class="field full"><label for="receipt">Comprovante de pagamento *</label><input id="receipt" name="receipt" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" required /><span class="file-hint">Formatos aceitos: PDF, PNG, JPG ou WEBP. Tamanho máximo: 6 MB.</span><span class="file-preview" id="filePreview"></span></div>
+            </div>
+            <label class="consent"><input type="checkbox" id="consent" required /><span>Autorizo o uso dos dados informados para processamento da matrícula, conferência do pagamento e comunicação sobre o curso.</span></label>
+            <button class="btn btn-dark" type="submit" id="submitBtn">Enviar comprovante e finalizar matrícula <span aria-hidden="true">→</span></button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+          <p class="file-hint" style="margin:14px 0 0">Após o envio, você será direcionado ao grupo da turma no WhatsApp. O acesso ao grupo depende da sua confirmação de entrada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="duvidas">
+      <div class="container">
+        <div class="section-heading reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+          <span class="section-kicker">Dúvidas frequentes</span>
+          <h2>Informações importantes antes da inscrição.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details><summary>Quem pode participar do curso?<span class="chevron">⌄</span></summary><p>O curso foi desenvolvido para profissionais das ciências agrárias em geral.</p></details>
+          <details><summary>Quando e em qual horário serão as aulas?<span class="chevron">⌄</span></summary><p>Os encontros serão nos dias 13, 14 e 15 de janeiro de 2027, das 18h às 21h.</p></details>
+          <details><summary>O curso será presencial ou on-line?<span class="chevron">⌄</span></summary><p>A modalidade é ao vivo e on-line.</p></details>
+          <details><summary>Qual é o investimento e como posso pagar?<span class="chevron">⌄</span></summary><p>O investimento é de R$ 300,00. O pagamento pode ser feito por PIX ou cartão de crédito parcelado em até 12 vezes pelo checkout Nubank.</p></details>
+          <details><summary>Como confirmo minha matrícula?<span class="chevron">⌄</span></summary><p>Após realizar o pagamento, preencha o formulário desta página com nome completo, formação, WhatsApp, e-mail e comprovante. Em seguida, acesse o grupo da turma pelo link disponibilizado.</p></details>
+          <details><summary>O que vou aprender no treinamento?<span class="chevron">⌄</span></summary><p>Você estudará amostragem, análise e conversão de unidades, interpretação de textura e dos atributos químicos, relação entre bases, enxofre, micronutrientes e interpretação prática integrada.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container reveal">
+        <span class="eyebrow">Turma de janeiro de 2027</span>
+        <h2>Interprete os resultados. Compreenda as relações. Fundamente suas decisões.</h2>
+        <p>Participe do curso Interpretação de Análise do Solo, ao vivo e on-line, nos dias 13, 14 e 15 de janeiro de 2027.</p>
+        <a class="btn btn-primary" href="#matricula">Quero fazer minha inscrição <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>AGROSOLO2</strong> · Formação técnica para o agro</div>
+      <div>Curso ministrado por Edson Dias de Oliveira Neto</div>
+      <div><a href="https://wa.me/5598984458153" target="_blank" rel="noopener">Contato pelo WhatsApp</a></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5598984458153" target="_blank" rel="noopener" aria-label="Falar com o instrutor pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0012.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.2 1.6 6L.2 24l6.4-1.7a11.9 11.9 0 005.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.5-8.4zM12.1 21.7a9.8 9.8 0 01-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 01-1.5-5.2c0-5.5 4.5-10 10-10 2.7 0 5.2 1 7.1 2.9a9.9 9.9 0 012.9 7.1c0 5.5-4.5 9.9-10 9.9zm5.5-7.4c-.3-.2-1.7-.9-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.5s1.2 2.8 1.3 3c.2.2 2.3 3.5 5.5 4.9.8.3 1.4.5 1.8.6.8.3 1.6.2 2.2.1.7-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.3-.3-.4-.6-.5z"/></svg>
+  </a>
+
+  <script>
+    // 1) Depois de implantar o Code.gs como Aplicativo da Web, cole aqui a URL que termina em /exec.
+    // Enquanto estiver com o texto de exemplo, o upload do comprovante ficará bloqueado.
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyjjlA6-1LNkuIZ0iMMykwB3qbHvVW0vTtYwKXPN6YFMD-q24YahvkQYBtuMaDkcTGA/exec';
+    const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/GmzdMJqdmuFF4y3Blak3X2?s=cl&p=i&iam=2';
+    const MAX_FILE_BYTES = 6 * 1024 * 1024;
+    const ALLOWED_TYPES = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
+
+    // Efeitos de entrada conforme a rolagem.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Barra fina de progresso no topo.
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = max > 0 ? (window.scrollY / max) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+    }, { passive: true });
+
+    // Copiar chave PIX.
+    document.getElementById('copyPix').addEventListener('click', async () => {
+      const key = document.getElementById('pixKey').textContent.trim();
+      const button = document.getElementById('copyPix');
+      try {
+        await navigator.clipboard.writeText(key);
+        button.textContent = 'Chave copiada!';
+      } catch (error) {
+        button.textContent = key;
+      }
+      setTimeout(() => button.textContent = 'Copiar chave', 2200);
+    });
+
+    // Pré-visualização textual do arquivo selecionado e validação do tamanho/formato.
+    const receiptInput = document.getElementById('receipt');
+    const filePreview = document.getElementById('filePreview');
+    receiptInput.addEventListener('change', () => {
+      const file = receiptInput.files && receiptInput.files[0];
+      filePreview.textContent = '';
+      if (!file) return;
+      if (!ALLOWED_TYPES.includes(file.type)) {
+        receiptInput.value = '';
+        filePreview.textContent = 'Formato não permitido. Envie PDF, PNG, JPG ou WEBP.';
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        receiptInput.value = '';
+        filePreview.textContent = 'Arquivo acima de 6 MB. Selecione um arquivo menor.';
+        return;
+      }
+      filePreview.textContent = `Arquivo selecionado: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+    });
+
+    function showStatus(message, type) {
+      const status = document.getElementById('formStatus');
+      status.className = `form-status show ${type}`;
+      status.textContent = message;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const comma = result.indexOf(',');
+          if (comma < 0) return reject(new Error('Não foi possível ler o arquivo selecionado.'));
+          resolve(result.slice(comma + 1));
+        };
+        reader.onerror = () => reject(new Error('Falha ao ler o arquivo. Tente selecioná-lo novamente.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('registrationForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submitButton = document.getElementById('submitBtn');
+      const honeypot = form.querySelector('input[name="website"]');
+      if (honeypot && honeypot.value) return;
+
+      if (!form.reportValidity()) return;
+      if (!APPS_SCRIPT_URL.startsWith('https://script.google.com/macros/s/') || !APPS_SCRIPT_URL.endsWith('/exec')) {
+        showStatus('A integração com o Google Drive ainda não foi ativada. Siga o README do pacote: implante o arquivo Code.gs no Google Apps Script e cole a URL /exec na variável APPS_SCRIPT_URL deste index.html.', 'error');
+        return;
+      }
+
+      const file = receiptInput.files && receiptInput.files[0];
+      if (!file || !ALLOWED_TYPES.includes(file.type) || file.size > MAX_FILE_BYTES) {
+        showStatus('Selecione um comprovante PDF ou imagem válido, com até 6 MB.', 'error');
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Preparando comprovante...';
+      showStatus('Preparando o comprovante para envio seguro ao Google Drive...', 'info');
+
+      try {
+        const base64 = await fileToBase64(file);
+        const payload = new URLSearchParams();
+        payload.append('action', 'upload');
+        payload.append('fullName', document.getElementById('fullName').value.trim());
+        payload.append('education', document.getElementById('education').value.trim());
+        payload.append('phone', document.getElementById('phone').value.trim());
+        payload.append('email', document.getElementById('email').value.trim());
+        payload.append('fileName', file.name);
+        payload.append('mimeType', file.type);
+        payload.append('fileBase64', base64);
+        payload.append('website', '');
+
+        showStatus('Enviando comprovante ao Google Drive. Não feche esta página...', 'info');
+        // no-cors evita uma requisição preflight; por isso o navegador não expõe a resposta do Apps Script.
+        // O backend valida o arquivo e grava na pasta configurada. Após a resposta da requisição, liberamos o grupo.
+        await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: payload });
+        showStatus('Solicitação de envio encaminhada ao Google Drive. Agora você pode acessar o grupo da turma no WhatsApp. A confirmação da gravação deve ser conferida na pasta de recebimento.', 'success');
+        submitButton.textContent = 'Abrindo grupo da turma...';
+        const groupLink = document.createElement('a');
+        groupLink.href = WHATSAPP_GROUP_URL;
+        groupLink.target = '_blank';
+        groupLink.rel = 'noopener';
+        groupLink.textContent = 'Abrir grupo da turma no WhatsApp';
+        groupLink.className = 'btn btn-primary';
+        groupLink.style.marginTop = '13px';
+        document.getElementById('formStatus').appendChild(document.createElement('br'));
+        document.getElementById('formStatus').appendChild(groupLink);
+        // Redireciona na mesma aba após breve pausa para o participante ler o aviso.
+        setTimeout(() => { window.location.href = WHATSAPP_GROUP_URL; }, 2200);
+      } catch (error) {
+        showStatus('Não foi possível encaminhar o comprovante. Verifique sua conexão e tente novamente. Caso o problema continue, envie os dados e o comprovante diretamente pelo WhatsApp do instrutor.', 'error');
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Enviar comprovante e finalizar matrícula <span aria-hidden="true">→</span>';
+      }
+    });
+  </script>
+</body>
+</html>
